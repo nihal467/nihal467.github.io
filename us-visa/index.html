@@ -76,6 +76,34 @@ mark { background: rgba(255, 106, 61, .17); color: #ffb79f; border-radius: 5px; 
 
 .end p + p { margin-top: 16px; }
 .end a { color: var(--accent); }
+/* question list: on the left on a computer, in an overlay on a phone */
+.list p { margin: 18px 0 4px; padding: 0 10px; font: 400 19px/1.2 var(--serif); font-style: italic; color: var(--muted); }
+.list p:first-child { margin-top: 0; }
+.list p a { font-style: italic; }
+.list a { display: flex; gap: 10px; text-decoration: none; }
+.list li a { padding: 5px 10px; border-radius: 8px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.list .n { flex: none; min-width: 20px; font: 400 14px/1.4 var(--display); }
+.list a:hover { color: var(--text); }
+.list li a.on { background: rgba(255, 106, 61, .16); color: var(--text); }
+.list li a.on .n, .list p a.on { color: var(--accent); }
+.side { display: none; }
+.qbtn { position: fixed; z-index: 5; right: 16px; bottom: 16px; border: 0; border-radius: 999px; background: var(--text); color: #0c0c0a; font: 600 16px/1 var(--sans); padding: 16px 22px; box-shadow: 0 6px 24px rgba(0, 0, 0, .5); cursor: pointer; }
+.sheet { width: 100%; max-width: 560px; max-height: 82vh; margin: auto auto 0; padding: 0 12px 20px; border: 0; border-radius: 20px 20px 0 0; background: #191912; color: var(--text); overflow: auto; overscroll-behavior: contain; }
+.sheet::backdrop { background: rgba(0, 0, 0, .66); }
+.bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 10px 12px; margin-bottom: 8px; background: #191912; border-bottom: 1px solid var(--line); }
+.x { border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font: 500 15px/1 var(--sans); padding: 11px 16px; cursor: pointer; }
+.sheet .list li a { font-size: 16px; padding: 10px; color: var(--text); }
+.sheet .list .n { font-size: 16px; color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.qa { scroll-margin-top: 0; }
+.qa:target blockquote { animation: here 1.8s ease-out; }
+@keyframes here { 0%, 45% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 2px transparent; } }
+@media (max-width: 1079px) { footer { padding-bottom: 92px; } }
+@media (min-width: 1080px) {
+  .qbtn, .jump { display: none; }
+  .wrap { margin-left: max(calc(50vw - 360px), 316px); margin-right: 0; }
+  .side { display: block; position: fixed; top: 0; bottom: 0; left: calc(max(50vw - 360px, 316px) - 300px); width: 262px; padding: 26px 0; overflow: auto; scrollbar-width: none; }
+}
 .last { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
 .last .pdf { color: var(--accent); padding: 13px 22px; font-size: 17px; }
 .last .pdf:hover { color: #0c0c0a; }
@@ -92,8 +120,8 @@ footer a { color: var(--text); }
   :root { --bg: #fff; --panel: #f7f4ee; --text: #17170f; --muted: #6a675d; --line: #ddd8cc; --accent: #d2451a; }
   html, body { background: #fff; }
   body { font-size: 10.5pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .wrap { max-width: none; padding: 0; }
-  .nav, .jump, .shot, .last, footer { display: none; }
+  .wrap { max-width: none; padding: 0; margin: 0; }
+  .nav, .jump, .shot, .last, footer, .side, .qbtn, .sheet { display: none; }
   .top { padding: 0 0 7mm; }
   h1 { font-size: 40pt; } h1 em { display: inline; font-size: .86em; }
   .lead { font-size: 12pt; margin-top: 4mm; max-width: none; }
@@ -110,10 +138,55 @@ footer a { color: var(--text); }
   .steps > div, .rule, .note, .end p { break-inside: avoid; }
   .end p + p { margin-top: 3mm; } .print-only { display: block; margin-top: 3mm; color: var(--muted); } .print-only a { color: var(--accent); }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .qa:target blockquote { animation: none; } }
 </style>
 </head>
 <body>
+<nav class="list side" aria-label="Questions">
+      <p>They asked me</p>
+      <ol>
+        <li><a href="#q1"><span class="n">1</span>Why are you travelling to the US?</a></li>
+        <li><a href="#q2"><span class="n">2</span>Why did you go to Uzbekistan?</a></li>
+        <li><a href="#q3"><span class="n">3</span>Why did you go to Georgia?</a></li>
+      </ol>
+      <p><a href="#hack">The hack I used</a></p>
+      <p>Your trip</p>
+      <ol>
+        <li><a href="#q4"><span class="n">4</span>What will you do there?</a></li>
+        <li><a href="#q5"><span class="n">5</span>Why only New York?</a></li>
+        <li><a href="#q6"><span class="n">6</span>Why are you going now?</a></li>
+        <li><a href="#q7"><span class="n">7</span>How long will you stay?</a></li>
+        <li><a href="#q8"><span class="n">8</span>Where will you stay?</a></li>
+        <li><a href="#q9"><span class="n">9</span>Who is travelling with you?</a></li>
+      </ol>
+      <p>Your money and job</p>
+      <ol>
+        <li><a href="#q10"><span class="n">10</span>Who is paying for the trip?</a></li>
+        <li><a href="#q11"><span class="n">11</span>How much will the trip cost?</a></li>
+        <li><a href="#q12"><span class="n">12</span>What do you do for work?</a></li>
+        <li><a href="#q13"><span class="n">13</span>How much do you earn?</a></li>
+      </ol>
+      <p>Your family and home</p>
+      <ol>
+        <li><a href="#q14"><span class="n">14</span>Are you married? Children?</a></li>
+        <li><a href="#q15"><span class="n">15</span>Family or friends in the US?</a></li>
+        <li><a href="#q16"><span class="n">16</span>Who looks after your home?</a></li>
+        <li><a href="#q17"><span class="n">17</span>How do we know you will come back?</a></li>
+      </ol>
+      <p>Your travel history</p>
+      <ol>
+        <li><a href="#q18"><span class="n">18</span>Been to the US before?</a></li>
+        <li><a href="#q19"><span class="n">19</span>Which countries have you visited?</a></li>
+        <li><a href="#q20"><span class="n">20</span>Ever been refused a visa?</a></li>
+      </ol>
+      <p><a href="#before">Before you go</a></p>
+</nav>
+<button class="qbtn" type="button" aria-haspopup="dialog">Questions</button>
+<dialog class="sheet" aria-label="All questions">
+  <div class="bar"><b>Jump to a question</b><button type="button" class="x">Close</button></div>
+  <nav class="list" aria-label="Questions"></nav>
+</dialog>
+
 <div class="wrap">
 
   <nav class="nav" aria-label="Main">
@@ -274,5 +347,36 @@ footer a { color: var(--text); }
 
   <footer>28 December 2026 · <a href="/">Mohammed Nihal</a></footer>
 </div>
+<script>
+(function () {
+  var side = document.querySelector('.side'), sheet = document.querySelector('.sheet'), btn = document.querySelector('.qbtn');
+  sheet.querySelector('.list').innerHTML = side.innerHTML;
+  btn.addEventListener('click', function () { sheet.showModal(); var o = sheet.querySelector('.on'); if (o) o.scrollIntoView({ block: 'center' }); });
+  sheet.addEventListener('click', function (e) {
+    if (e.target === sheet || e.target.closest('.x')) { sheet.close(); return; }
+    var a = e.target.closest('a'); if (!a) return;
+    e.preventDefault(); sheet.close(); location.hash = '';
+    location.hash = a.getAttribute('href');
+  });
+  // highlight the question you are reading
+  var links = document.querySelectorAll('.list a'), marks = [], now = null, pin = '';
+  side.querySelectorAll('a').forEach(function (a) { marks.push(document.querySelector(a.getAttribute('href'))); });
+  function here() {
+    var y = 90, id = '';
+    marks.forEach(function (el) { if (el.getBoundingClientRect().top <= y) id = el.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = marks[marks.length - 1].id;
+    if (pin) id = pin;
+    if (id === now) return; now = id;
+    links.forEach(function (a) { var on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    var o = side.querySelector('.on');
+    if (o && side.scrollHeight > side.clientHeight) side.scrollTop = o.offsetTop - side.clientHeight / 2;
+  }
+  // a clicked question stays highlighted until the reader scrolls on
+  function jump() { pin = location.hash.slice(1); if (!marks.some(function (m) { return m.id === pin; })) pin = ''; here(); }
+  ['wheel', 'touchmove', 'keydown'].forEach(function (t) { addEventListener(t, function () { pin = ''; }, { passive: true }); });
+  addEventListener('hashchange', jump);
+  addEventListener('scroll', here, { passive: true }); addEventListener('resize', here); jump();
+})();
+</script>
 </body>
 </html>
